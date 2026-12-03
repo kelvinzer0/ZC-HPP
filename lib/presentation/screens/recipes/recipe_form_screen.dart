@@ -4,7 +4,6 @@ import '../../../app/di/app_providers.dart';
 
 import '../../../core/themes/app_sizes.dart';
 import '../../widgets/app_button.dart';
-import '../../widgets/app_progress_indicator.dart';
 import 'components/recipe_form.dart';
 
 /// Recipe add / edit screen
@@ -65,19 +64,17 @@ class RecipeFormScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: recipeNotifier.isLoading
-          ? const Center(
-              child: AppProgressIndicator(message: 'Memuat data...'),
-            )
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSizes.padding),
-              child: RecipeForm(
-                recipe: recipeNotifier.recipes.firstWhere(
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSizes.padding),
+        child: RecipeForm(
+          recipe: isEditing && recipeId != null
+              ? recipeNotifier.recipes.firstWhere(
                   (entity) => entity.id == recipeId,
-                ),
-                isEditing: isEditing,
-              ),
-            ),
+                )
+              : null,
+          isEditing: isEditing,
+        ),
+      ),
     );
   }
 }

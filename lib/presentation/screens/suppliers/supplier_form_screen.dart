@@ -4,7 +4,6 @@ import '../../../app/di/app_providers.dart';
 
 import '../../../core/themes/app_sizes.dart';
 import '../../widgets/app_button.dart';
-import '../../widgets/app_progress_indicator.dart';
 import 'components/supplier_form.dart';
 
 /// Supplier add / edit screen
@@ -65,19 +64,17 @@ class SupplierFormScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: supplierNotifier.isLoading
-          ? const Center(
-              child: AppProgressIndicator(message: 'Memuat data...'),
-            )
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSizes.padding),
-              child: SupplierForm(
-                supplier: supplierNotifier.suppliers.firstWhere(
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSizes.padding),
+        child: SupplierForm(
+          supplier: isEditing && supplierId != null
+              ? supplierNotifier.suppliers.firstWhere(
                   (entity) => entity.id == supplierId,
-                ),
-                isEditing: isEditing,
-              ),
-            ),
+                )
+              : null,
+          isEditing: isEditing,
+        ),
+      ),
     );
   }
 }

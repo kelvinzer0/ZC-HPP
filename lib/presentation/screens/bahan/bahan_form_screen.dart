@@ -4,7 +4,6 @@ import '../../../app/di/app_providers.dart';
 
 import '../../../core/themes/app_sizes.dart';
 import '../../widgets/app_button.dart';
-import '../../widgets/app_progress_indicator.dart';
 import 'components/bahan_form.dart';
 
 /// Bahan add / edit screen
@@ -65,19 +64,17 @@ class BahanFormScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: bahanNotifier.isLoading
-          ? const Center(
-              child: AppProgressIndicator(message: 'Memuat data...'),
-            )
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSizes.padding),
-              child: BahanForm(
-                bahan: bahanNotifier.bahan.firstWhere(
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSizes.padding),
+        child: BahanForm(
+          bahan: isEditing && bahanId != null
+              ? bahanNotifier.bahan.firstWhere(
                   (entity) => entity.id == bahanId,
-                ),
-                isEditing: isEditing,
-              ),
-            ),
+                )
+              : null,
+          isEditing: isEditing,
+        ),
+      ),
     );
   }
 }

@@ -4,7 +4,6 @@ import '../../../app/di/app_providers.dart';
 
 import '../../../core/themes/app_sizes.dart';
 import '../../widgets/app_button.dart';
-import '../../widgets/app_progress_indicator.dart';
 import 'components/product_form.dart';
 
 /// Product create / edit screen
@@ -65,19 +64,17 @@ class ProductFormScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: productsNotifier.isLoading
-          ? const Center(
-              child: AppProgressIndicator(message: 'Memuat data...'),
-            )
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSizes.padding),
-              child: ProductForm(
-                product: productsNotifier.products.firstWhere(
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSizes.padding),
+        child: ProductForm(
+          product: isEditing && productId != null
+              ? productsNotifier.products.firstWhere(
                   (entity) => entity.id == productId,
-                ),
-                isEditing: isEditing,
-              ),
-            ),
+                )
+              : null,
+          isEditing: isEditing,
+        ),
+      ),
     );
   }
 }
