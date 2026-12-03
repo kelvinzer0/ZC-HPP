@@ -44,7 +44,7 @@ dependencies:
     sdk: flutter
   mockito: ^5.4.4
   json_serializable: ^6.9.5
-  build_runner: ^2.16.2
+  build_runner: ^2.15.1
 
   flutter_lints: ^5.0.0
 
