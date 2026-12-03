@@ -46,7 +46,7 @@ dependencies:
   json_serializable: ^6.9.5
   build_runner: ^2.16.2
 
-  flutter_lints: ^6.0.0
+  flutter_lints: ^5.0.0
 
 # For information regarding the pubspec please visit
 # https://pub.dev/documentation/pub/url/
