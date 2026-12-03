@@ -7,7 +7,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.5.0
+  sdk: ^3.8.1
 
 dependencies:
   flutter:
@@ -26,7 +26,7 @@ dependencies:
   path_provider: ^2.1.2
 
   # Utilities
-  intl: ^0.19.0
+  intl: ^0.20.2
   equatable: ^2.0.5
   json_annotation: ^4.9.0
   dartz: ^0.10.1
@@ -35,7 +35,7 @@ dependencies:
   connectivity_plus: ^7.0.0
 
   # Fonts & UI
-  google_fonts: ^6.1.0
+  google_fonts: ^8.0.2
 
   # Dev
   flutter_test:
@@ -44,9 +44,9 @@ dependencies:
     sdk: flutter
   mockito: ^5.4.4
   json_serializable: ^6.9.5
-  build_runner: ^2.15.1
+  build_runner: ^2.16.2
 
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 # For information regarding the pubspec please visit
 # https://pub.dev/documentation/pub/url/
