@@ -1,0 +1,57 @@
+# Copyright 2024, ZC. All Rights Reserved.
+# Use of this source code is governed by MIT license.
+name: zc_hpp
+description: "Aplikasi kalkulator HPP (Harga Pokok Penjualan) & Untung - Point of Sale offline-first."
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management & routing
+  flutter_riverpod: ^2.6.1
+  go_router: ^17.1.0
+
+  # Data layer
+  sqflite: ^2.3.3+1
+  sqflite_common_ffi: ^2.3.3
+  path: ^1.9.0
+  path_provider: ^2.1.2
+
+  # Utilities
+  intl: ^0.20.2
+  equatable: ^2.0.5
+  json_annotation: ^4.9.0
+  dartz: ^0.10.1
+  logger: ^2.0.2+1
+  shared_preferences: ^2.3.5
+  connectivity_plus: ^7.0.0
+
+  # Fonts & UI
+  google_fonts: ^8.0.2
+
+  # Dev
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  mockito: ^5.4.4
+  json_serializable: ^6.9.5
+  build_runner: ^2.16.2
+
+  flutter_lints: ^6.0.0
+
+# For information regarding the pubspec please visit
+# https://pub.dev/documentation/pub/url/
+
+flutter:
+  # The following line ensures that the Material Icons font is
+  # included with the application, so that the Icons class can be used.
+  uses-material-design: true
