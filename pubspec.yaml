@@ -35,7 +35,7 @@ dependencies:
   connectivity_plus: ^7.0.0
 
   # Fonts & UI
-  google_fonts: ^8.0.2
+  google_fonts: ^6.2.0
 
   # Dev
   flutter_test:
@@ -44,7 +44,7 @@ dependencies:
     sdk: flutter
   mockito: ^5.4.4
   json_serializable: ^6.9.5
-  build_runner: ^2.16.2
+  build_runner: ^2.15.1
 
   flutter_lints: ^6.0.0
 
