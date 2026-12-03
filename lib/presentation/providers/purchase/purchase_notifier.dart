@@ -10,6 +10,7 @@ import '../../../app/di/app_providers.dart';
 class PurchaseNotifier extends Notifier<PurchaseState> {
   @override
   PurchaseState build() {
+    Future.microtask(() => loadAll());
     return PurchaseState.initial();
   }
 

@@ -11,6 +11,7 @@ import '../../../app/di/app_providers.dart';
 class SupplierNotifier extends Notifier<SupplierState> {
   @override
   SupplierState build() {
+    Future.microtask(() => loadAll());
     return SupplierState.initial();
   }
 

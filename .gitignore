@@ -55,3 +55,7 @@ To enable lints in a Flutter project, add to *
 run_on_device.sh
 
 # Miscellaneous
+
+# Local CI artifacts
+.ci-logs/
+release-apk/

@@ -11,6 +11,7 @@ import '../../../app/di/app_providers.dart';
 class BahanNotifier extends Notifier<BahanState> {
   @override
   BahanState build() {
+    Future.microtask(() => loadAll());
     return BahanState.initial();
   }
 

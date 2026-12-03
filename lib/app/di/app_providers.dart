@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/services/connectivity/connectivity_service.dart';
 import '../../core/services/database/database_service.dart';
 import '../../data/datasources/local/bahan_local_datasource_impl.dart';
 import '../../data/datasources/local/purchase_local_datasource_impl.dart';
@@ -40,11 +39,6 @@ final databaseServiceProvider = Provider<DatabaseService>((ref) {
 });
 
 final DatabaseService _sharedDatabase = DatabaseService();
-
-/// Provider family for connectivity
-final connectivityServiceProvider = Provider<ConnectivityService>((ref) {
-  return ConnectivityService();
-});
 
 /// Provider for shared preferences — initialised manually in main.dart
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {

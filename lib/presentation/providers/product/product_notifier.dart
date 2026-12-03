@@ -11,6 +11,7 @@ import '../../../app/di/app_providers.dart';
 class ProductNotifier extends Notifier<ProductState> {
   @override
   ProductState build() {
+    Future.microtask(() => loadAll());
     return ProductState.initial();
   }
 

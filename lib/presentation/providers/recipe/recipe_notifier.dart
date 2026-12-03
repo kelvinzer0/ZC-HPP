@@ -11,6 +11,7 @@ import '../../../app/di/app_providers.dart';
 class RecipeNotifier extends Notifier<RecipeState> {
   @override
   RecipeState build() {
+    Future.microtask(() => loadAll());
     return RecipeState.initial();
   }
 

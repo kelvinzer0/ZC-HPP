@@ -12,6 +12,7 @@ import '../../../app/di/app_providers.dart';
 class ProductionNotifier extends Notifier<ProductionState> {
   @override
   ProductionState build() {
+    Future.microtask(() => loadAll());
     return ProductionState.initial();
   }
 
