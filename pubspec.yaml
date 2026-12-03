@@ -35,7 +35,7 @@ dependencies:
   connectivity_plus: ^7.0.0
 
   # Fonts & UI
-  google_fonts: ^8.0.2
+  google_fonts: ^6.1.0
 
   # Dev
   flutter_test:
