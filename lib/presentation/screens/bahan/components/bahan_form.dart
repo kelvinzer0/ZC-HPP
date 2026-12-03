@@ -36,7 +36,6 @@ class _BahanFormState extends State<BahanForm> {
 
   String category = 'lainnya';
   String unit = 'pcs';
-  bool _hasChanges = false;
 
   @override
   void initState() {
@@ -54,7 +53,6 @@ class _BahanFormState extends State<BahanForm> {
       _stockMinimumController.text = bahan.stockMinimum.toStringAsFixed(2);
       category = bahan.category;
       unit = bahan.unit;
-      _hasChanges = false;
     }
   }
 
@@ -102,7 +100,6 @@ class _BahanFormState extends State<BahanForm> {
                     onChanged: (val) {
                       setState(() {
                         category = val;
-                        _hasChanges = true;
                       });
                     },
                   ),
@@ -121,7 +118,6 @@ class _BahanFormState extends State<BahanForm> {
                     onChanged: (val) {
                       setState(() {
                         unit = val;
-                        _hasChanges = true;
                       });
                     },
                   ),
@@ -135,7 +131,6 @@ class _BahanFormState extends State<BahanForm> {
                     onChanged: (val) {
                       setState(() {
                         _supplierController.text = val;
-                        _hasChanges = true;
                       });
                     },
                   ),
@@ -156,7 +151,6 @@ class _BahanFormState extends State<BahanForm> {
                     onChanged: (val) {
                       setState(() {
                         _costPerUnitController.text = val;
-                        _hasChanges = true;
                       });
                     },
                   ),
@@ -171,7 +165,6 @@ class _BahanFormState extends State<BahanForm> {
                     onChanged: (val) {
                       setState(() {
                         _purchasePriceController.text = val;
-                        _hasChanges = true;
                       });
                     },
                   ),
@@ -192,7 +185,6 @@ class _BahanFormState extends State<BahanForm> {
                     onChanged: (val) {
                       setState(() {
                         _stockOnHandController.text = val;
-                        _hasChanges = true;
                       });
                     },
                   ),
@@ -207,7 +199,6 @@ class _BahanFormState extends State<BahanForm> {
                     onChanged: (val) {
                       setState(() {
                         _stockMinimumController.text = val;
-                        _hasChanges = true;
                       });
                     },
                   ),
