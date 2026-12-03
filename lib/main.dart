@@ -7,7 +7,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/app.dart';
 import 'app/di/app_providers.dart';
 import 'app/routes/app_routes.dart';
-import 'core/services/database/database_service.dart';
 import 'presentation/screens/bahan/bahan_detail_screen.dart';
 import 'presentation/screens/bahan/bahan_form_screen.dart';
 import 'presentation/screens/bahan/bahan_screen.dart';
@@ -184,20 +183,14 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
-/// Shared database instance (used by all repositories)
-final databaseServiceProvider = Provider<DatabaseService>((ref) {
-  return _sharedDatabase;
-});
-
-final _sharedDatabase = DatabaseService();
-
 void main() async {
   // Initialize binding
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize database
-  await _sharedDatabase.init();
+  await databaseService.ensureInit();
 
+  // Set/lock screen orientation
   // Set/lock screen orientation
   await SystemChrome.setPreferredOrientations([]);
 

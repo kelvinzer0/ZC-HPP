@@ -20,6 +20,13 @@ class DatabaseService {
     _isInitialized = true;
   }
 
+  /// Ensure database is initialized (safe to call multiple times)
+  Future<void> ensureInit() async {
+    if (!_isInitialized) {
+      await init();
+    }
+  }
+
   Future<void> openWithPath(String path, {int version = 1}) async {
     await _close();
     await _open(path, version);

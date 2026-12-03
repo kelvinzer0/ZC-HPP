@@ -33,12 +33,13 @@ import '../../presentation/providers/recipe/recipe_state.dart';
 import '../../presentation/providers/supplier/supplier_notifier.dart';
 import '../../presentation/providers/supplier/supplier_state.dart';
 
-/// Database service provider (referenced from main.dart)
+/// Database service provider — single shared instance
 final databaseServiceProvider = Provider<DatabaseService>((ref) {
-  return _sharedDatabase;
+  return databaseService;
 });
 
-final DatabaseService _sharedDatabase = DatabaseService();
+/// Singleton database instance — public for initialization in main.dart
+final DatabaseService databaseService = DatabaseService();
 
 /// Provider for shared preferences — initialised manually in main.dart
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
